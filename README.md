@@ -9,6 +9,8 @@
 
 ![코드를 기준으로 정리한 처리 흐름](docs/portfolio/architecture.png)
 
+[구성도 SVG 원본](docs/portfolio/architecture.svg)
+
 ## 본인 기여
 
 대화·행동 문맥을 모델 입력으로 구성하고, 언어모델 분류기와 구조화 특징을 결합했습니다. 비교 실험과 검증 오류 점검, 최종 제출 구성 선택을 맡았습니다.

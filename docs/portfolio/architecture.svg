@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<text x="35" y="38" font-size="30" fill="#4964ce" font-weight="700" text-anchor="start">TRAINING / INFERENCE</text>
+<text x="35" y="71" font-size="22" fill="#64718a" font-weight="400" text-anchor="start">DACON 행동 예측 / 학습의 교사 신호와 제출 시 모델 결합을 구분</text>
+<rect x="30" y="88" width="1540" height="215" rx="17" fill="#f3f6fc" stroke="#d3dced" stroke-width="2"/>
+<text x="50" y="123" font-size="23" fill="#64718a" font-weight="700" text-anchor="start">학습 / TRAINING</text>
+<rect x="30" y="330" width="1540" height="255" rx="17" fill="#f0f8f7" stroke="#d3dced" stroke-width="2"/>
+<text x="50" y="365" font-size="23" fill="#64718a" font-weight="700" text-anchor="start">추론 / INFERENCE</text>
+<polyline points="325,202 425,202" fill="none" stroke="#4964ce" stroke-width="3"/>
+<polygon points="425,202 414.1946347717679,207.21958640933477 414.1946347717679,196.78041359066523" fill="#4964ce"/>
+<polyline points="685,202 785,202" fill="none" stroke="#4964ce" stroke-width="3"/>
+<polygon points="785,202 774.1946347717678,207.21958640933477 774.1946347717678,196.78041359066523" fill="#4964ce"/>
+<polyline points="1075,202 1210,202" fill="none" stroke="#4964ce" stroke-width="3"/>
+<polygon points="1210,202 1199.1946347717678,207.21958640933477 1199.1946347717678,196.78041359066523" fill="#4964ce"/>
+<polyline points="325,452 370,452 370,415 425,415" fill="none" stroke="#4964ce" stroke-width="3"/>
+<polygon points="425,415 414.1946347717679,420.21958640933474 414.1946347717679,409.78041359066526" fill="#4964ce"/>
+<polyline points="325,452 370,452 370,525 425,525" fill="none" stroke="#4964ce" stroke-width="3"/>
+<polygon points="425,525 414.1946347717679,530.2195864093347 414.1946347717679,519.7804135906653" fill="#4964ce"/>
+<polyline points="715,415 805,415 805,460 875,460" fill="none" stroke="#4964ce" stroke-width="3"/>
+<polygon points="875,460 864.1946347717678,465.21958640933474 864.1946347717678,454.78041359066526" fill="#4964ce"/>
+<polyline points="715,525 805,525 805,495 875,495" fill="none" stroke="#4964ce" stroke-width="3"/>
+<polygon points="875,495 864.1946347717678,500.21958640933474 864.1946347717678,489.78041359066526" fill="#4964ce"/>
+<polyline points="1165,477 1290,477" fill="none" stroke="#4964ce" stroke-width="3"/>
+<polygon points="1290,477 1279.1946347717678,482.21958640933474 1279.1946347717678,471.78041359066526" fill="#4964ce"/>
+<polyline points="1365,250 1365,312 760,312 760,415 715,415" fill="none" stroke="#4964ce" stroke-width="3" stroke-dasharray="10 7"/>
+<polygon points="715,415 725.8053652282322,409.78041359066526 725.8053652282322,420.21958640933474" fill="#4964ce"/>
+<rect x="65" y="155" width="260" height="95" rx="14" fill="#ffffff" stroke="#d3dced" stroke-width="2"/>
+<text x="195.0" y="181.0" font-size="22" fill="#172842" font-weight="700" text-anchor="middle">세션 단위 분리</text>
+<text x="195.0" y="213.0" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">대화 세션 기준</text>
+<text x="195.0" y="239.0" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">학습 · 검증 분리</text>
+<rect x="425" y="155" width="260" height="95" rx="14" fill="#ffffff" stroke="#d3dced" stroke-width="2"/>
+<text x="555.0" y="197.5" font-size="28" fill="#172842" font-weight="700" text-anchor="middle">교사 OOF 예측</text>
+<text x="555.0" y="229.5" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">학습 행의 soft target</text>
+<rect x="785" y="155" width="290" height="95" rx="14" fill="#ffffff" stroke="#d3dced" stroke-width="2"/>
+<text x="930.0" y="181.0" font-size="22" fill="#172842" font-weight="700" text-anchor="middle">LoRA student 증류</text>
+<text x="930.0" y="213.0" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">구간 pooling + MLP</text>
+<text x="930.0" y="239.0" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">action / family head</text>
+<rect x="1210" y="155" width="310" height="95" rx="14" fill="#ffffff" stroke="#d3dced" stroke-width="2"/>
+<text x="1365.0" y="197.5" font-size="28" fill="#172842" font-weight="700" text-anchor="middle">체크포인트</text>
+<text x="1365.0" y="229.5" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">Qwen2.5-Coder-0.5B</text>
+<rect x="65" y="405" width="260" height="95" rx="14" fill="#ffffff" stroke="#d3dced" stroke-width="2"/>
+<text x="195.0" y="447.5" font-size="28" fill="#172842" font-weight="700" text-anchor="middle">제출 입력</text>
+<text x="195.0" y="479.5" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">대화 · 도구 이력</text>
+<rect x="425" y="375" width="290" height="80" rx="14" fill="#ffffff" stroke="#d3dced" stroke-width="2"/>
+<text x="570.0" y="410.0" font-size="28" fill="#172842" font-weight="700" text-anchor="middle">Qwen student</text>
+<text x="570.0" y="442.0" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">언어모델 분류 확률</text>
+<rect x="425" y="485" width="290" height="80" rx="14" fill="#eef8f5" stroke="#afd7cf" stroke-width="2"/>
+<text x="570.0" y="520.0" font-size="28" fill="#137d78" font-weight="700" text-anchor="middle">LightGBM</text>
+<text x="570.0" y="552.0" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">구조화 특징 기반 확률</text>
+<rect x="875" y="430" width="290" height="95" rx="14" fill="#ffffff" stroke="#d3dced" stroke-width="2"/>
+<text x="1020.0" y="472.0" font-size="27" fill="#172842" font-weight="700" text-anchor="middle">log-probability 결합</text>
+<text x="1020.0" y="504.0" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">tree weight = 0.15</text>
+<rect x="1290" y="430" width="230" height="95" rx="14" fill="#eef8f5" stroke="#afd7cf" stroke-width="2"/>
+<text x="1405.0" y="472.5" font-size="28" fill="#137d78" font-weight="700" text-anchor="middle">14개 행동 예측</text>
+<text x="1405.0" y="504.5" font-size="22" fill="#64718a" font-weight="400" text-anchor="middle">Macro-F1 0.7894</text>
+<rect x="1126" y="304" width="141.0" height="30" rx="5" fill="white"/>
+<text x="1130" y="327" font-size="21" fill="#4964ce" font-weight="400" text-anchor="start">학습된 가중치</text>
+</g>
+</svg>
