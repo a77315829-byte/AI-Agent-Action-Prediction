@@ -1,118 +1,37 @@
-# DACON AI Agent Action Prediction
+# AI Agent Action Prediction
 
-대화 문맥, 최근 도구 사용 이력, 열린 파일 정보와 구조화 특징을 기반으로
-AI 에이전트가 다음에 수행할 행동을 14개 클래스 중 하나로 예측하는 프로젝트입니다.
+**대화·도구 이력으로 다음 행동 14종을 예측하는 언어모델 분류기**
 
-## 최종 성과
+7만 개 학습 샘플에서 파일 읽기·검색·수정·명령 실행 등 AI 에이전트의 다음 행동을 분류한 DACON 프로젝트입니다.
 
-- 평가 지표: Macro-F1
-- 학습 데이터: 70,000개
-- 검증: 세션 단위 StratifiedGroupKFold
-- 최종 Public Macro-F1: **0.7893958473**
-- 최종 모델: Qwen2.5-Coder-0.5B 기반 구간별 분류기 + OOF teacher distillation + LightGBM log-probability blend
+2026.07 | 5인 팀장 | 모델 개발 · 입력 표현 · 검증과 최종 구성 선택  
+`Python · PyTorch · Transformers · PEFT / LoRA · scikit-learn · LightGBM`
 
-## 최종 모델 구성
+![코드를 기준으로 정리한 처리 흐름](docs/portfolio/architecture.png)
 
-1. `current`, `action`, `history`, 전체 문맥을 분리해 pooling
-2. handcrafted structured feature MLP 결합
-3. 14개 action head와 상위 family head 공동 사용
-4. OOF teacher soft target 기반 distillation
-5. LightGBM 확률을 Tree weight `0.15`로 log-probability blend
-6. 최종 후처리:
-   - action temperature: `1.4`
-   - family weight: `1.25`
-   - prior beta: `-0.85`
+## 본인 기여
 
-## 저장소 구조
+대화·행동 문맥을 모델 입력으로 구성하고, 언어모델 분류기와 구조화 특징을 결합했습니다. 비교 실험과 검증 오류 점검, 최종 제출 구성 선택을 맡았습니다.
 
-```text
-src/
-  core/              핵심 Qwen 학습·추론 코드
-  inference/         제출 및 패키징 코드
-  tree/              LightGBM 및 Tree blend 코드
-experiments/
-  model_evolution/   V13, V14, long-context, 1.5B 등
-  ensembles/         teacher, soup, gated, three-way blend
-  specialists/       혼동 클래스 specialist
-  sequence/          transition 및 Viterbi
-  ablations/         후처리, token budget, classwise weight
-  retrieval/         TF-IDF 및 retrieval 계열
-analysis/             집계 분석 코드와 공개 가능한 결과
-configs/              최종 설정과 대표 실험 설정
-results/              주요 실험 점수 표
-docs/                 결과 보고서와 실패 분석
-```
+## 기술 구조
 
-## 주요 결과
+| 구성 | 구현 내용 |
+|---|---|
+| 문맥 표현과 특징 결합 | Qwen2.5-Coder-0.5B의 current·action·history·전체 구간을 따로 pooling합니다. 구조화 특징 MLP를 결합하고 14개 action head와 상위 family head를 공동 학습합니다. |
+| 지식 증류와 앙상블 | 교사 모델의 OOF logits를 soft target으로 활용합니다. Qwen 예측과 LightGBM 확률을 log-probability 공간에서 결합하며 최종 tree weight는 0.15입니다. |
+| 세션 단위 검증 | 같은 세션의 여러 step이 학습과 평가에 동시에 들어가지 않게 그룹으로 분리했습니다. 초기 체크포인트가 검증 행을 이미 본 fold 1-4 결과는 비교에서 제외했습니다. |
+| 실제 추론 구조로 선택 | Viterbi의 OOF 개선 약 +0.0068은 제출 평가에서 개선으로 재현되지 않았습니다. 1.5B 확대는 검증 성능과 제출 용량 측면에서 불리해 0.5B 구성을 유지했습니다. |
 
-| 실험 | Public Macro-F1 | 결론 |
-|---|---:|---|
-| V23 Qwen + Tree | 0.7870583827 | 이전 기준선 |
-| Rebuilt cur160 | 0.7888347480 | 원본 cur160 미달 |
-| Final cur160 | **0.7893958473** | 최종 선택 |
-| Teacher 50:50 blend | 0.7893696524 | 거의 동점 |
-| Tree weight 0.10 | 0.7890965708 | 하락 |
-| Tree weight 0.20 | 0.7886778450 | 하락 |
-| V27 gated Tree | 0.7881191369 | 하락 |
+## 구현 결과와 확인 범위
 
-세부 검증 결과와 폐기 사유는 다음 문서를 참고합니다.
+최종 Public Macro-F1 0.7894를 기록했습니다. 로컬 최고점, 독립 holdout, Public 결과와 추론 시 이용 가능한 정보를 구분해 모델을 선택했습니다.
 
-- [`docs/RESULT_REPORT.md`](docs/RESULT_REPORT.md)
-- [`docs/EXPERIMENT_LOG.md`](docs/EXPERIMENT_LOG.md)
-- [`docs/INVALID_EXPERIMENTS.md`](docs/INVALID_EXPERIMENTS.md)
-- [`results/experiment_summary.csv`](results/experiment_summary.csv)
+최종 student의 독립적인 전체 5-fold OOF는 완료하지 못했습니다. Viterbi 관련 직접 진단은 로컬 sample test 5행 기준이며, 전체 test의 세션 구조를 단정하지 않습니다.
 
-## 검증 원칙
+## 코드와 실행
 
-샘플 ID의 `-step_` 앞부분을 세션 ID로 사용하고 동일 세션이 학습과 검증에
-동시에 포함되지 않도록 분리했습니다.
+[LoRA · 그룹 분리](src/core/train_qwen_segment_v4.py) · [교사 지식 증류](src/core/train_qwen_distill_v12.py) · [결과 보고서](docs/RESULT_REPORT.md) · [제외한 실험](docs/INVALID_EXPERIMENTS.md)
 
-```python
-groups = np.asarray([
-    str(sample["id"]).rsplit("-step_", 1)[0]
-    for sample in samples
-])
+모델 체크포인트와 대회 데이터는 포함하지 않습니다. 실행·설정과 실험 표는 [기술 문서](README_DETAILS.md) 및 [결과 보고서](docs/RESULT_REPORT.md)를 참고합니다.
 
-splitter = StratifiedGroupKFold(
-    n_splits=5,
-    shuffle=True,
-    random_state=42,
-)
-```
-
-## 데이터와 모델 파일
-
-대회 데이터, 모델 체크포인트, LoRA adapter, logits, 제출 ZIP은 저장소에 포함하지 않습니다.
-
-```text
-data/
-model/
-*.pt
-*.safetensors
-*.npy
-*.npz
-*.zip
-```
-
-대회 데이터의 사용 및 재배포는 원 대회 규정을 따라야 합니다.
-
-## 실행 환경
-
-기존 프로젝트의 `requirements.txt`를 복사해 사용합니다. CUDA, PyTorch,
-Transformers, PEFT, LightGBM 버전은 최종 실행 환경과 맞춰야 합니다.
-
-Windows PowerShell 예시:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-## 한계
-
-- full student에 대한 독립적인 5-fold OOF를 모두 구축하지 못했습니다.
-- Teacher OOF와 full student 사이에 분포 차이가 있었습니다.
-- 일부 후처리는 OOF에서 개선됐지만 실제 제출 환경에서는 재현되지 않았습니다.
-- 1.5B 모델은 검증 성능과 제출 용량 측면에서 채택하지 못했습니다.
-- 최종 점수는 목표 0.794에 도달하지 못했으며, 추가 미세 후처리의 기대효과는 제한적이었습니다.
+화면·구성도는 설명을 위한 자료이며, 구성도는 현재 코드의 처리 흐름을 정리한 것입니다. 실험 수치와 본인 기여 범위는 위에 명시한 기준으로 해석합니다.
