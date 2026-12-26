@@ -1,8 +1,12 @@
 # AI Agent Action Prediction
 
-**대화·도구 이력으로 다음 행동 14종을 예측하는 언어모델 분류기**
+**5인 팀장으로 코딩 AI의 다음 행동을 14종으로 분류하는 모델을 개발하고 검증과 최종 모델 선정을 맡았습니다.**
 
-7만 개 학습 샘플에서 파일 읽기·검색·수정·명령 실행 등 AI 에이전트의 다음 행동을 분류한 DACON 프로젝트입니다.
+같은 대화가 학습과 검증에 섞이지 않게 나눴습니다. 행동 순서 보정으로 내부 점수가 약 0.0068 올랐지만 공개 점수가 그대로여서 제외했습니다. Qwen과 LightGBM을 결합해 공개 Macro-F1 0.7894를 기록했습니다.
+
+[사례 해설](https://project-lab.wjddn5829.chatgpt.site/#agent) · [실험 기록](docs/RESULT_REPORT.md#L84-L123) · [전체 포트폴리오](https://github.com/a77315829-byte/ai-engineer-portfolio)
+
+> 장바구니 오류를 고치는 예시로 다음 행동이 달라지는 이유를 설명합니다. 실제 제출 기록은 별도로 표시합니다.
 
 2026.07 | 5인 팀장 | 모델 개발 · 입력 표현 · 검증과 최종 구성 선택  
 `Python · PyTorch · Transformers · PEFT / LoRA · scikit-learn · LightGBM`
@@ -35,5 +39,3 @@
 [LoRA · 그룹 분리](src/core/train_qwen_segment_v4.py) · [교사 지식 증류](src/core/train_qwen_distill_v12.py) · [결과 보고서](docs/RESULT_REPORT.md) · [제외한 실험](docs/INVALID_EXPERIMENTS.md)
 
 모델 체크포인트와 대회 데이터는 포함하지 않습니다. 실행·설정과 실험 표는 [기술 문서](README_DETAILS.md) 및 [결과 보고서](docs/RESULT_REPORT.md)를 참고합니다.
-
-화면·구성도는 설명을 위한 자료이며, 구성도는 현재 코드의 처리 흐름을 정리한 것입니다. 실험 수치와 본인 기여 범위는 위에 명시한 기준으로 해석합니다.
